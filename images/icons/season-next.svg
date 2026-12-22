@@ -1,0 +1,7 @@
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<mask id="season-next-mask" fill="white">
+<path d="M7.12081e-06 16C7.89333e-06 7.16344 7.16345 6.26248e-07 16 1.39876e-06C24.8366 2.17128e-06 32 7.16345 32 16C32 24.8366 24.8366 32 16 32C7.16345 32 6.34829e-06 24.8366 7.12081e-06 16Z"/>
+</mask>
+<ellipse cx="16" cy="16" rx="16" ry="16" stroke-width="5.33333" stroke="currentColor" mask="url(#season-next-mask)"/>
+<path d="M13.8379 10.3783L20.7568 15.1351L13.8379 19.8918" stroke-width="2.66667" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+</svg>

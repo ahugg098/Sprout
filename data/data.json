@@ -1,0 +1,235 @@
+{
+  "profile": {
+    "name": "Sarah",
+    "avatar": "seedling"
+  },
+  "avatars": [
+    {
+      "id": "seedling",
+      "label": "Seedling"
+    },
+    {
+      "id": "tools",
+      "label": "Garden tools"
+    },
+    {
+      "id": "watering",
+      "label": "Watering"
+    },
+    {
+      "id": "seed-packet",
+      "label": "Seed packet"
+    }
+  ],
+  "startSeason": "Spring 2027",
+  "grid": {
+    "rows": 26,
+    "cols": 36
+  },
+  "zoom": {
+    "min": 0.5,
+    "max": 2,
+    "step": 0.25
+  },
+  "lightOptions": ["Full Sun", "Partial Sun", "Partial Shade", "Full Shade"],
+  "uiIcons": [
+    "garden-plan",
+    "calendar",
+    "seed-inventory",
+    "diary",
+    "season-prev",
+    "season-next",
+    "plant",
+    "select",
+    "undo",
+    "redo",
+    "group",
+    "ungroup",
+    "arrow-up-right",
+    "plus",
+    "minus",
+    "x",
+    "pencil",
+    "upload",
+    "wheat"
+  ],
+  "cropIcons": [
+    {
+      "id": "cabbage",
+      "label": "Cabbage"
+    },
+    {
+      "id": "lettuce",
+      "label": "Lettuce"
+    },
+    {
+      "id": "carrot",
+      "label": "Carrot"
+    },
+    {
+      "id": "onion",
+      "label": "Onion"
+    },
+    {
+      "id": "garlic",
+      "label": "Garlic"
+    },
+    {
+      "id": "asparagus",
+      "label": "Asparagus"
+    },
+    {
+      "id": "pea",
+      "label": "Pea"
+    },
+    {
+      "id": "apple",
+      "label": "Apple"
+    },
+    {
+      "id": "pear",
+      "label": "Pear"
+    }
+  ],
+  "defaultColors": {
+    "icon": "#3F563D",
+    "background": "#EEF8B4"
+  },
+  "onboarding": [
+    {
+      "title": "Build Your Crop Inventory",
+      "body": "Start by making a card for each crop you want to grow. Add its name, variety, and planting details, like spacing and sun needs, so everything you need is in one place."
+    },
+    {
+      "title": "Plant Your Plot On The Grid",
+      "body": "Ready to plan? Tap a crop card to select it, then tap the grid wherever you'd like it to grow. Keep going until your garden takes shape."
+    },
+    {
+      "title": "Group Crops Into Beds",
+      "body": "Planting a mix in one space? Select the crops you want to keep together and group them into a bed. Give it a name, like \"Salsa Bed\" or \"Back Fence Herbs,\" so it's easy to find as your plan grows."
+    }
+  ],
+  "emptyStates": {
+    "harvest": {
+      "icon": "calendar",
+      "title": "Coming Soon...",
+      "body": "Visualize the growth cycle of your crops, from germination to seedling to mature plant, ready to harvest."
+    },
+    "seed": {
+      "icon": "seed-inventory",
+      "title": "Coming Soon...",
+      "body": "Keep stock of your seed inventory with this virtual database that will gather information on varietals and their grow methods."
+    },
+    "diary": {
+      "icon": "diary",
+      "title": "Coming Soon...",
+      "body": "Record your observations on how your garden is doing and keep track of the evolution of your harvest."
+    },
+    "crops": {
+      "title": "No Crops Yet",
+      "body": "To start building your garden, you need an inventory to build from. Add a crop to get started"
+    },
+    "beds": {
+      "title": "No Beds Yet",
+      "body": "To start organizing your garden into beds, you'll need to have at least two crop spaces filled on your canvas. It's best to fill your canvas with your desired crops for the season and group them into beds after the fact. Happy Planning!"
+    }
+  },
+  "demo": {
+    "crops": [
+      {
+        "id": "d1",
+        "name": "Cabbage",
+        "icon": "cabbage",
+        "iconColor": "#3F563D",
+        "bgColor": "#EEF8B4"
+      },
+      {
+        "id": "d2",
+        "name": "Garlic",
+        "icon": "garlic",
+        "iconColor": "#4A6FA5",
+        "bgColor": "#C4D9FC"
+      },
+      {
+        "id": "d3",
+        "name": "Carrot",
+        "icon": "carrot",
+        "iconColor": "#D9682B",
+        "bgColor": "#FFCBA0"
+      },
+      {
+        "id": "d4",
+        "name": "Asparagus",
+        "icon": "asparagus",
+        "iconColor": "#EEF8B4",
+        "bgColor": "#3F563D"
+      },
+      {
+        "id": "d5",
+        "name": "Onion",
+        "icon": "onion",
+        "iconColor": "#8B5FBF",
+        "bgColor": "#EBDDFB"
+      }
+    ],
+    "beds": [
+      {
+        "id": "db1",
+        "name": "Cabbage Patch",
+        "description": ""
+      },
+      {
+        "id": "db2",
+        "name": "Medicinal Herb Pots",
+        "description": ""
+      },
+      {
+        "id": "db3",
+        "name": "Vegetable Bed",
+        "description": ""
+      }
+    ],
+    "blocks": [
+      {
+        "crop": "d1",
+        "bed": "db1",
+        "row": 3,
+        "col": 2,
+        "rows": 3,
+        "cols": 4
+      },
+      {
+        "crop": "d2",
+        "bed": "db2",
+        "row": 4,
+        "col": 12,
+        "rows": 4,
+        "cols": 3
+      },
+      {
+        "crop": "d3",
+        "bed": "db3",
+        "row": 9,
+        "col": 7,
+        "rows": 3,
+        "cols": 2
+      },
+      {
+        "crop": "d4",
+        "bed": "db3",
+        "row": 9,
+        "col": 9,
+        "rows": 3,
+        "cols": 2
+      },
+      {
+        "crop": "d5",
+        "bed": "db3",
+        "row": 12,
+        "col": 7,
+        "rows": 3,
+        "cols": 4
+      }
+    ]
+  }
+}

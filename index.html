@@ -1,169 +1,406 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sprout | Garden Planner</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌱</text></svg>">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600;700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-  <div class="top-band" aria-hidden="true"></div>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sprout | Garden Planner</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌱</text></svg>"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Zilla+Slab:ital,wght@0,500;0,600;0,700;1,500&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <div class="top-band" aria-hidden="true"></div>
 
-  <main class="app">
-    <!-- Header -->
-    <header class="app-header">
-      <div class="brand">
-        <div class="logo" aria-hidden="true">🌱</div>
-        <div>
-          <p class="eyebrow">Let's get planting</p>
-          <h1 id="greeting">Good Morning</h1>
-        </div>
-      </div>
-      <div class="season" aria-label="Season">
-        <button class="circle-btn" id="prevSeason" aria-label="Previous season">&lsaquo;</button>
-        <span id="seasonLabel" class="season-label">Spring 2027</span>
-        <button class="circle-btn" id="nextSeason" aria-label="Next season">&rsaquo;</button>
-      </div>
-    </header>
+    <main class="app" id="app" aria-busy="true">
+      <p class="loading" id="loadingMsg" role="status">Loading your garden…</p>
 
-    <!-- Tabs -->
-    <nav class="tabs" role="tablist" aria-label="Sprout sections">
-      <button class="tab tab--plot" role="tab" id="tab-plot" aria-controls="panel-plot" aria-selected="true">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3"/><path d="M12 11v10M12 17c-3 0-5-2-5-4M12 17c3 0 5-2 5-4"/></svg>
-        Garden Plot Plan
-      </button>
-      <button class="tab tab--harvest" role="tab" id="tab-harvest" aria-controls="panel-harvest" aria-selected="false" tabindex="-1">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>
-        Harvest Calendar
-      </button>
-      <button class="tab tab--seed" role="tab" id="tab-seed" aria-controls="panel-seed" aria-selected="false" tabindex="-1">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg>
-        Seed Inventory
-      </button>
-      <button class="tab tab--diary" role="tab" id="tab-diary" aria-controls="panel-diary" aria-selected="false" tabindex="-1">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="13" height="18" rx="2"/><path d="M10 8h6M10 12h6M4 7h3M4 12h3M4 17h3"/></svg>
-        Gardening Diary
-      </button>
-    </nav>
-
-    <!-- Garden Plot Plan panel -->
-    <section class="panel" id="panel-plot" role="tabpanel" aria-labelledby="tab-plot">
-      <div class="plot-layout">
-        <div class="canvas-area">
-          <div class="toolbar" role="toolbar" aria-label="Grid tools">
-            <div class="tool-group">
-              <button class="tool is-active" data-mode="plant" aria-pressed="true">Plant</button>
-              <button class="tool" data-mode="select" aria-pressed="false">Select</button>
-              <button class="tool" data-mode="erase" aria-pressed="false">Erase</button>
-            </div>
-            <div class="tool-group">
-              <button class="tool" id="groupBtn" disabled>Group into bed</button>
-              <button class="tool" id="clearSelBtn" disabled>Clear selection</button>
-            </div>
-            <div class="tool-group">
-              <button class="tool tool--icon" id="zoomOut" aria-label="Zoom out">&minus;</button>
-              <span id="zoomLabel" class="zoom-label">100%</span>
-              <button class="tool tool--icon" id="zoomIn" aria-label="Zoom in">+</button>
-            </div>
-          </div>
-          <p id="statusMsg" class="status" role="status" aria-live="polite"></p>
-          <div class="grid-scroll">
-            <div id="grid" class="grid" aria-label="Garden grid"></div>
+      <!-- Header -->
+      <header class="app-header" hidden>
+        <div class="brand">
+          <button class="avatar-btn" id="avatarBtn" type="button" aria-label="Edit your profile picture and name">
+            <img id="avatarImg" src="images/avatars/seedling.svg" alt="" />
+          </button>
+          <div>
+            <p class="eyebrow">Let's get planting</p>
+            <h1 id="greeting">Good Morning</h1>
           </div>
         </div>
+        <div class="season" role="group" aria-label="Season">
+          <button class="circle-btn" id="prevSeason" type="button" aria-label="Previous season">
+            <span data-icon="season-prev"></span>
+          </button>
+          <span id="seasonLabel" class="season-label" aria-live="polite">Spring 2027</span>
+          <button class="circle-btn" id="nextSeason" type="button" aria-label="Next season">
+            <span data-icon="season-next"></span>
+          </button>
+        </div>
+      </header>
 
-        <aside class="sidebar">
-          <!-- Onboarding -->
-          <div id="onboarding">
-            <h2 class="sidebar-title">Let's Plan for a Perfect Harvest</h2>
-            <p class="intro">Plan your garden on a blank canvas. Big homestead harvest or small herb patch, it all starts here.</p>
-            <div class="accordion" id="accordion">
-              <!-- steps rendered by JS from data.json -->
+      <!-- Main tabs -->
+      <nav class="tabs" role="tablist" aria-label="Sprout sections" hidden>
+        <button
+          class="tab tab--plot"
+          role="tab"
+          id="tab-plot"
+          aria-controls="panel-plot"
+          aria-selected="true"
+          type="button"
+        >
+          <span data-icon="garden-plan"></span><span>Garden Plot Plan</span>
+        </button>
+        <button
+          class="tab tab--harvest"
+          role="tab"
+          id="tab-harvest"
+          aria-controls="panel-harvest"
+          aria-selected="false"
+          tabindex="-1"
+          type="button"
+        >
+          <span data-icon="calendar"></span><span>Harvest Calendar</span>
+        </button>
+        <button
+          class="tab tab--seed"
+          role="tab"
+          id="tab-seed"
+          aria-controls="panel-seed"
+          aria-selected="false"
+          tabindex="-1"
+          type="button"
+        >
+          <span data-icon="seed-inventory"></span><span>Seed Inventory</span>
+        </button>
+        <button
+          class="tab tab--diary"
+          role="tab"
+          id="tab-diary"
+          aria-controls="panel-diary"
+          aria-selected="false"
+          tabindex="-1"
+          type="button"
+        >
+          <span data-icon="diary"></span><span>Gardening Diary</span>
+        </button>
+      </nav>
+
+      <!-- Garden Plot Plan -->
+      <section class="panel" id="panel-plot" role="tabpanel" aria-labelledby="tab-plot" hidden>
+        <div class="plot-layout">
+          <div class="canvas-wrap" id="canvasWrap">
+            <div class="toolbar" id="toolbar" role="toolbar" aria-label="Canvas tools">
+              <div class="tool-group">
+                <button class="tool" type="button" id="plantTool" aria-pressed="false">
+                  <span data-icon="plant"></span>Plant
+                </button>
+                <button class="tool" type="button" id="selectTool" aria-pressed="false">
+                  <span data-icon="select"></span>Select
+                </button>
+                <button class="tool" type="button" id="undoBtn" disabled><span data-icon="undo"></span>Undo</button>
+                <button class="tool" type="button" id="redoBtn" disabled><span data-icon="redo"></span>Redo</button>
+              </div>
+              <div class="tool-group">
+                <button class="tool" type="button" id="groupBtn" disabled>
+                  <span data-icon="group"></span>Group into bed
+                </button>
+                <button class="tool" type="button" id="ungroupBtn" disabled>
+                  <span data-icon="ungroup"></span>Ungroup
+                </button>
+              </div>
             </div>
-            <button class="primary-btn" id="startBtn">Let's Get Started <span aria-hidden="true">&nearr;</span></button>
+
+            <div class="viewport" id="viewport">
+              <div
+                class="board"
+                id="board"
+                tabindex="0"
+                role="application"
+                aria-roledescription="garden canvas"
+                aria-label="Garden canvas"
+                aria-describedby="boardHelp"
+              >
+                <div class="board-tiles" id="boardTiles"></div>
+                <div class="board-beds" id="boardBeds"></div>
+                <div class="marquee" id="marquee" hidden></div>
+                <div class="board-cursor" id="boardCursor" hidden></div>
+              </div>
+            </div>
+
+            <div class="zoom-controls" id="zoomControls">
+              <button class="zoom-btn" type="button" id="zoomIn" aria-label="Zoom in">
+                <span data-icon="plus"></span>
+              </button>
+              <button class="zoom-btn" type="button" id="zoomOut" aria-label="Zoom out">
+                <span data-icon="minus"></span>
+              </button>
+            </div>
+
+            <p class="visually-hidden" id="boardHelp">
+              Use the arrow keys to move around the canvas. Press Enter or Space to plant the selected crop, or to
+              select a square in Select mode. Hold Alt with an arrow key to move the selection. Press Delete to remove
+              selected squares. Press Escape to clear the selection.
+            </p>
+            <p class="visually-hidden" id="announcer" role="status" aria-live="polite"></p>
           </div>
 
-          <!-- Crop inventory -->
-          <div id="cropPanel" hidden>
-            <div class="sidebar-head">
-              <h2 class="sidebar-title sidebar-title--sm">Your Crops</h2>
-              <button class="link-btn" id="howBtn">How it works</button>
-            </div>
-            <p class="intro">Select a crop, then tap the grid to plant it.</p>
-            <ul id="cropList" class="crop-list"></ul>
-
-            <details class="crop-form-wrap" id="cropFormWrap">
-              <summary>+ Add a crop</summary>
-              <form id="cropForm" novalidate>
-                <label>Crop name <span class="req">*</span>
-                  <input type="text" name="name" maxlength="30" required>
-                </label>
-                <label>Variety
-                  <input type="text" name="variety" maxlength="30">
-                </label>
-                <div class="form-row">
-                  <label>Spacing (in.)
-                    <input type="number" name="spacing" min="1" max="72">
-                  </label>
-                  <label>Days to maturity
-                    <input type="number" name="days" min="1" max="365">
-                  </label>
-                </div>
-                <label>Sun
-                  <select name="sun">
-                    <option>Full sun</option>
-                    <option>Partial sun</option>
-                    <option>Shade</option>
-                  </select>
-                </label>
-                <fieldset>
-                  <legend>Color</legend>
-                  <div id="colorOptions" class="swatches"></div>
-                </fieldset>
-                <fieldset>
-                  <legend>Icon</legend>
-                  <div id="iconOptions" class="icon-options"></div>
-                </fieldset>
-                <p id="formError" class="form-error" role="alert"></p>
-                <button type="submit" class="primary-btn">Save crop card</button>
-              </form>
-            </details>
-
-            <div class="beds-list-wrap">
-              <h3>Your Beds</h3>
-              <ul id="bedList" class="bed-list"></ul>
+          <aside class="sidebar" aria-label="Crops and beds">
+            <!-- Landing: how it works -->
+            <div id="onboardingView">
+              <h2 class="sidebar-title">Let's Plan for a Perfect Harvest</h2>
+              <p class="intro">
+                Plan your garden on a blank canvas. Big homestead harvest or small herb patch, it all starts here.
+              </p>
+              <div class="accordion" id="accordion"></div>
+              <button class="primary-btn" id="startBtn" type="button">
+                Let's Get Started <span data-icon="arrow-up-right"></span>
+              </button>
             </div>
 
-            <button class="link-btn danger" id="resetBtn">Reset to sample garden</button>
+            <!-- Planner: crops and beds -->
+            <div id="plannerView" hidden>
+              <div class="subtabs" role="tablist" aria-label="Crops and beds">
+                <button
+                  class="subtab"
+                  role="tab"
+                  id="subtab-crops"
+                  aria-controls="cropsPanel"
+                  aria-selected="true"
+                  type="button"
+                >
+                  Your Crops
+                </button>
+                <button
+                  class="subtab"
+                  role="tab"
+                  id="subtab-beds"
+                  aria-controls="bedsPanel"
+                  aria-selected="false"
+                  tabindex="-1"
+                  type="button"
+                >
+                  Your Beds
+                </button>
+              </div>
+              <div class="subpanel" id="cropsPanel" role="tabpanel" aria-labelledby="subtab-crops">
+                <ul class="card-list" id="cropList"></ul>
+                <button class="primary-btn sticky-btn" id="addCropBtn" type="button">
+                  Add New Crop <span data-icon="plus"></span>
+                </button>
+              </div>
+              <div class="subpanel" id="bedsPanel" role="tabpanel" aria-labelledby="subtab-beds" hidden>
+                <ul class="card-list" id="bedList"></ul>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Coming soon tabs -->
+      <section class="panel" id="panel-harvest" role="tabpanel" aria-labelledby="tab-harvest" hidden></section>
+      <section class="panel" id="panel-seed" role="tabpanel" aria-labelledby="tab-seed" hidden></section>
+      <section class="panel" id="panel-diary" role="tabpanel" aria-labelledby="tab-diary" hidden></section>
+    </main>
+
+    <!-- Crop modal: add or edit, in four steps -->
+    <dialog class="modal" id="cropDialog" aria-labelledby="cropDialogTitle">
+      <form id="cropForm" class="modal-form" novalidate>
+        <header class="modal-head">
+          <div class="modal-title-row">
+            <span class="icon-tile icon-tile--lg" id="cropPreview" aria-hidden="true"></span>
+            <h2 id="cropDialogTitle">Add a New Crop</h2>
           </div>
-        </aside>
-      </div>
-    </section>
+          <button class="icon-btn" type="button" data-close aria-label="Close"><span data-icon="x"></span></button>
+        </header>
 
-    <!-- Empty states -->
-    <section class="panel" id="panel-harvest" role="tabpanel" aria-labelledby="tab-harvest" hidden></section>
-    <section class="panel" id="panel-seed" role="tabpanel" aria-labelledby="tab-seed" hidden></section>
-    <section class="panel" id="panel-diary" role="tabpanel" aria-labelledby="tab-diary" hidden></section>
-  </main>
+        <ol class="stepper" id="stepper" aria-label="Form steps">
+          <li><button type="button" data-goto="1">Basics</button></li>
+          <li><button type="button" data-goto="2">Size</button></li>
+          <li><button type="button" data-goto="3">Growing</button></li>
+          <li><button type="button" data-goto="4">Notes</button></li>
+        </ol>
 
-  <!-- Bed name dialog -->
-  <dialog id="bedDialog">
-    <form method="dialog" id="bedForm">
-      <h2>Name your bed</h2>
-      <p>Give it a name so it's easy to find, like "Salsa Bed" or "Back Fence Herbs."</p>
-      <input type="text" id="bedName" maxlength="30" aria-label="Bed name">
-      <p id="bedError" class="form-error" role="alert"></p>
-      <div class="dialog-actions">
-        <button type="button" class="link-btn" id="bedCancel">Cancel</button>
-        <button type="submit" class="primary-btn" id="bedSave">Create bed</button>
-      </div>
-    </form>
-  </dialog>
+        <div class="modal-body">
+          <fieldset class="form-step" data-step="1">
+            <legend class="visually-hidden">Step 1: Basics</legend>
+            <label class="field" id="reuseField" hidden>
+              <span>Reuse a crop from a past season</span>
+              <select id="reuseSelect"></select>
+              <small>This copies the details into the form. Changes here won't affect the original.</small>
+            </label>
+            <label class="field">
+              <span>Crop name <abbr title="required">*</abbr></span>
+              <input type="text" name="name" maxlength="40" required placeholder="e.g. Cabbage" />
+            </label>
+            <label class="field">
+              <span>Variety <abbr title="required">*</abbr></span>
+              <input type="text" name="variety" maxlength="40" required placeholder="e.g. Golden Acre" />
+            </label>
+            <fieldset class="field">
+              <legend>Icon <abbr title="required">*</abbr></legend>
+              <div class="icon-picker" id="iconPicker" role="radiogroup" aria-label="Crop icon"></div>
+            </fieldset>
+            <div class="field-row">
+              <label class="field color-field">
+                <span>Icon color</span>
+                <input type="color" name="iconColor" />
+              </label>
+              <label class="field color-field">
+                <span>Background color</span>
+                <input type="color" name="bgColor" />
+              </label>
+            </div>
+          </fieldset>
 
-  <script src="script.js"></script>
-</body>
+          <fieldset class="form-step" data-step="2" hidden>
+            <legend class="visually-hidden">Step 2: Size</legend>
+            <div class="field-row">
+              <label class="field">
+                <span>Spacing <abbr title="required">*</abbr></span>
+                <input type="text" name="spacing" maxlength="30" required placeholder="e.g. 18 to 24 inches" />
+              </label>
+              <label class="field">
+                <span>Planting depth <abbr title="required">*</abbr></span>
+                <input type="text" name="depth" maxlength="30" required placeholder="e.g. 1/4 inch" />
+              </label>
+            </div>
+            <div class="field-row">
+              <label class="field">
+                <span>Avg. mature size <abbr title="required">*</abbr></span>
+                <input type="text" name="matureSize" maxlength="30" required placeholder="e.g. 12 inches" />
+              </label>
+              <label class="field">
+                <span>Days to maturity <abbr title="required">*</abbr></span>
+                <input type="text" name="days" maxlength="30" required placeholder="e.g. 60 to 70 days" />
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-step" data-step="3" hidden>
+            <legend class="visually-hidden">Step 3: Growing conditions</legend>
+            <label class="field">
+              <span>Soil <abbr title="required">*</abbr></span>
+              <input type="text" name="soil" maxlength="40" required placeholder="e.g. Loamy, well drained" />
+            </label>
+            <label class="field">
+              <span>Light requirement <abbr title="required">*</abbr></span>
+              <select name="light" id="lightSelect" required></select>
+            </label>
+          </fieldset>
+
+          <fieldset class="form-step" data-step="4" hidden>
+            <legend class="visually-hidden">Step 4: Notes</legend>
+            <label class="field">
+              <span>Notes <small>(optional)</small></span>
+              <textarea
+                name="notes"
+                rows="6"
+                maxlength="500"
+                placeholder="Anything else about this crop or how to plant it, like when to start seeds indoors."
+              ></textarea>
+            </label>
+          </fieldset>
+        </div>
+
+        <footer class="modal-foot">
+          <div class="step-nav">
+            <button class="link-btn" type="button" id="stepBack">Back</button>
+            <span id="stepCount" aria-live="polite">Step 1 of 4</span>
+            <button class="link-btn" type="button" id="stepNext">Next</button>
+          </div>
+          <p class="form-hint" id="cropHint"></p>
+          <div class="foot-actions">
+            <button class="secondary-btn" type="button" id="cropCancel" data-close hidden>Cancel</button>
+            <button class="primary-btn" type="submit" id="cropSubmit" disabled>
+              Add New Crop <span data-icon="plus"></span>
+            </button>
+          </div>
+          <button class="link-btn danger" type="button" id="cropDelete" hidden>Delete this crop</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <!-- Bed modal: group or edit -->
+    <dialog class="modal" id="bedDialog" aria-labelledby="bedNameLabel">
+      <form id="bedForm" class="modal-form" novalidate>
+        <header class="modal-head">
+          <label class="bed-name-field">
+            <span class="visually-hidden" id="bedNameLabel">Bed name</span>
+            <input
+              type="text"
+              name="bedName"
+              maxlength="40"
+              placeholder="Bed Name"
+              required
+              aria-labelledby="bedNameLabel"
+            />
+          </label>
+          <button class="icon-btn" type="button" data-close aria-label="Close"><span data-icon="x"></span></button>
+        </header>
+        <div class="modal-body">
+          <h3 class="small-heading">Crops in this bed</h3>
+          <ul class="bed-crop-list" id="bedCropList"></ul>
+          <label class="field">
+            <span>Description <small>(optional)</small></span>
+            <textarea
+              name="description"
+              rows="3"
+              maxlength="300"
+              placeholder="e.g. Raised wooden bed, 8 ft by 12 ft"
+            ></textarea>
+          </label>
+        </div>
+        <footer class="modal-foot">
+          <div class="foot-actions">
+            <button class="secondary-btn" type="button" data-close>Cancel</button>
+            <button class="primary-btn" type="submit" id="bedSubmit" disabled>Group Bed</button>
+          </div>
+        </footer>
+      </form>
+    </dialog>
+
+    <!-- Profile modal -->
+    <dialog class="modal modal--sm" id="profileDialog" aria-labelledby="profileTitle">
+      <form id="profileForm" class="modal-form" novalidate>
+        <header class="modal-head">
+          <h2 id="profileTitle">Your Profile</h2>
+          <button class="icon-btn" type="button" data-close aria-label="Close"><span data-icon="x"></span></button>
+        </header>
+        <div class="modal-body">
+          <div class="avatar-preview">
+            <img id="avatarPreview" src="images/avatars/seedling.svg" alt="Profile picture preview" />
+          </div>
+          <label class="field">
+            <span>Your name</span>
+            <input type="text" name="profileName" maxlength="30" required />
+          </label>
+          <fieldset class="field">
+            <legend>Profile picture</legend>
+            <div class="avatar-options">
+              <label class="avatar-option avatar-option--upload">
+                <input type="radio" name="avatarChoice" value="upload" />
+                <span class="upload-icon" data-icon="upload"></span><span>Upload photo</span>
+              </label>
+            </div>
+            <input type="file" id="avatarFile" accept="image/*" class="visually-hidden" tabindex="-1" />
+          </fieldset>
+          <p class="form-hint" id="profileError" role="alert"></p>
+        </div>
+        <footer class="modal-foot">
+          <div class="foot-actions">
+            <button class="secondary-btn" type="button" data-close>Cancel</button>
+            <button class="primary-btn" type="submit" id="profileSubmit" disabled>Save Changes</button>
+          </div>
+        </footer>
+      </form>
+    </dialog>
+
+    <script type="module" src="js/controller.js"></script>
+  </body>
 </html>
