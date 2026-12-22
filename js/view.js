@@ -167,7 +167,7 @@ export function renderAccordion(steps) {
           </button>
         </h3>
         <div class="step-body" id="step-body-${i}" role="region" aria-labelledby="step-btn-${i}" ${i === 0 ? "" : "hidden"}>
-          <div class="step-media" role="img" aria-label="Animation coming soon"></div>
+          <img class="step-media" src="${esc(step.image)}" alt="${esc(step.alt)}" width="640" height="256" />
           <p>${esc(step.body)}</p>
         </div>
       </div>`,

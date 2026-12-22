@@ -98,15 +98,21 @@
   "onboarding": [
     {
       "title": "Build Your Crop Inventory",
-      "body": "Start by making a card for each crop you want to grow. Add its name, variety, and planting details, like spacing and sun needs, so everything you need is in one place."
+      "body": "Start by making a card for each crop you want to grow. Add its name, variety, and planting details, like spacing and sun needs, so everything you need is in one place.",
+      "image": "images/onboarding/step-1.jpg",
+      "alt": "The Add a New Crop form, open to step 1 with fields for the crop name and variety."
     },
     {
       "title": "Plant Your Plot On The Grid",
-      "body": "Ready to plan? Tap a crop card to select it, then tap the grid wherever you'd like it to grow. Keep going until your garden takes shape."
+      "body": "Ready to plan? Tap a crop card to select it, then tap the grid wherever you'd like it to grow. Keep going until your garden takes shape.",
+      "image": "images/onboarding/step-2.jpg",
+      "alt": "The canvas in Plant mode, with cabbage planted in two rows of squares."
     },
     {
       "title": "Group Crops Into Beds",
-      "body": "Planting a mix in one space? Select the crops you want to keep together and group them into a bed. Give it a name, like \"Salsa Bed\" or \"Back Fence Herbs,\" so it's easy to find as your plan grows."
+      "body": "Planting a mix in one space? Select the crops you want to keep together and group them into a bed. Give it a name, like \"Salsa Bed\" or \"Back Fence Herbs,\" so it's easy to find as your plan grows.",
+      "image": "images/onboarding/step-3.jpg",
+      "alt": "Cabbage squares grouped into a bed labeled Cabbage Patch, outlined on the canvas."
     }
   ],
   "emptyStates": {
