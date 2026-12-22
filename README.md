@@ -6,6 +6,16 @@ Sprout helps home gardeners plan a season's garden on a grid: build an inventory
 and group them into named beds. It has four tabs: **Garden Plot Plan** (working), and **Harvest Calendar**, **Seed
 Inventory**, and **Gardening Diary** (coming soon).
 
+## Run it
+
+`fetch()` can't read files when `index.html` is opened by double-clicking, so use a local server:
+
+- **VS Code:** right-click `index.html` → **Open with Live Server**
+- **Terminal:** `python3 -m http.server` in this folder, then open http://localhost:8000
+
+No other setup is needed. Everything the app uses is in this folder except the Google Fonts, which fall back to system
+fonts when offline.
+
 ## Folder structure
 
 | Path                   | What it holds                                                                           |
@@ -34,14 +44,16 @@ Inventory**, and **Gardening Diary** (coming soon).
 - **Beds:** grouped in a modal with a name, a crop count list, and a description. Click any square or the name label to
   select the whole bed, drag the label to move it, and **Ungroup** to remove it.
 - **Undo / Redo** (also Ctrl/Cmd+Z and Ctrl/Cmd+Shift+Z).
-- **Zoom** with the + and − buttons, the mouse wheel, a trackpad pinch, or a two-finger pinch on touch screens.
+- **Move around the canvas:** two-finger swipe on a trackpad, the mouse wheel (Shift + wheel scrolls sideways), hold
+  **Space** and drag, or drag with the middle mouse button. On a touch screen, slide two fingers.
+- **Zoom** with the + and − buttons, a trackpad pinch, Ctrl/Cmd + scroll, or a two-finger pinch on touch screens.
 - **Seasons:** each season has its own saved plan. Switching to a new season starts with a blank canvas.
 - **Profile:** click the picture to change your name and choose one of four garden icons or upload a photo.
 - **Autosave:** every change is saved in the browser (localStorage).
 
 ## Keyboard use
 
-Tab to the canvas, then use the arrow keys to move the orange cursor. **Enter/Space** plants (in Plant mode) or selects
+Tab to the canvas, then use the arrow keys to move the orange cursor. **Enter** plants (in Plant mode) or selects
 (in Select mode; Shift adds to the selection). **Alt + arrow** moves the selection, **Delete** removes it, **Escape**
 clears it. Tabs and the icon picker use the arrow keys too. All modals close with Escape.
 
@@ -51,4 +63,4 @@ clears it. Tabs and the icon picker use the arrow keys too. All modals close wit
 - **Interface icons** from **Lucide**, ISC License, https://lucide.dev (see `images/icons/LUCIDE-LICENSE.txt`).
 - **Zilla Slab** and **Figtree** fonts from Google Fonts, SIL Open Font License.
 - **Profile icons** (seedling, garden tools, watering, seed packet): designed by Aracelli Huggins.
-- **AI use:** see the AI acknowledgement in the final report.
+- **AI use:** see the AI acknowledgement in the final presentation.

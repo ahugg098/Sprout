@@ -337,6 +337,16 @@ h1 {
   cursor: grab;
 }
 
+.board.is-pan-ready,
+.board.is-pan-ready * {
+  cursor: grab;
+}
+
+.board.is-panning,
+.board.is-panning * {
+  cursor: grabbing;
+}
+
 .tile,
 .board-cursor {
   position: absolute;
@@ -454,7 +464,7 @@ h1 {
   font-weight: 500;
 }
 
-.tool:hover:not(:disabled) {
+.tool:hover:not(:disabled, .is-active) {
   background: var(--plot);
 }
 
@@ -488,6 +498,10 @@ h1 {
   border-radius: 4px;
   background: var(--green);
   color: var(--paper);
+}
+
+.zoom-btn:disabled {
+  background: var(--disabled);
 }
 
 .zoom-btn svg {
@@ -552,9 +566,9 @@ h1 {
 
 .step-card {
   border: 1.5px solid var(--line);
-  border-left: 8px solid var(--plot);
   border-radius: 6px;
   background: var(--white);
+  box-shadow: inset 8px 0 0 var(--plot); /* colored stroke inside the dark green border */
 }
 
 .step-card h3 {
@@ -1030,7 +1044,7 @@ h1 {
 }
 
 .stepper button.is-done::after {
-  content: " ✓";
+  content: " âœ“";
 }
 
 .stepper button[aria-current="step"] {

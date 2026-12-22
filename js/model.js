@@ -324,9 +324,11 @@ export function finishOnboarding() {
   save();
 }
 
-export function setZoom(value) {
+/** Sets the zoom level. minAllowed lets the view keep the grid at least as big as its frame. */
+export function setZoom(value, minAllowed = 0) {
   const { min, max } = model.config.zoom;
-  model.state.zoom = Math.min(max, Math.max(min, Math.round(value * 100) / 100));
+  const floor = Math.max(min, Math.ceil(minAllowed * 100) / 100);
+  model.state.zoom = Math.min(max, Math.max(floor, Math.round(value * 100) / 100));
   save();
   return model.state.zoom;
 }

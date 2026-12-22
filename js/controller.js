@@ -39,6 +39,8 @@ const ui = {
   drag: null,
   pointers: new Map(),
   pinch: null,
+  overCanvas: false, // is the pointer over the canvas?
+  spaceHeld: false, // Space + drag pans the canvas
 };
 
 const cellPx = () => BASE_CELL * M.model.state.zoom;
@@ -82,15 +84,14 @@ async function start() {
 function refresh() {
   const { state } = M.model;
   V.renderHeader(state);
-  V.sizeBoard(M.model.config.grid, cellPx());
+  V.showSidebarView(state.onboardingDone ? "planner" : "onboarding");
+  zoomTo(state.zoom); // re-checks that the grid still fills the frame
 
   if (!state.onboardingDone) {
     const demo = M.demoPlan();
-    V.showSidebarView("onboarding");
     V.renderBoard(demo, { bounds: (id) => M.bedBounds(id, demo.cells) });
     return;
   }
-  V.showSidebarView("planner");
   renderPlanner();
 }
 
@@ -257,7 +258,7 @@ function selectBed(bedId) {
 }
 
 /* =========================================================
-   Zoom: buttons, mouse wheel, trackpad pinch, touch pinch
+   Zoom: buttons, Ctrl/Cmd + scroll, trackpad pinch, touch pinch
    ========================================================= */
 
 /** Zooms while keeping the point under (clientX, clientY) in place. */
@@ -271,10 +272,28 @@ function zoomTo(value, clientX, clientY) {
   const contentX = (viewport.scrollLeft + x) / before;
   const contentY = (viewport.scrollTop + y - top) / before;
 
-  M.setZoom(value);
+  M.setZoom(value, minZoomToFill());
   V.sizeBoard(M.model.config.grid, cellPx());
   viewport.scrollLeft = contentX * cellPx() - x;
   viewport.scrollTop = contentY * cellPx() + top - y;
+  updateZoomButtons();
+}
+
+/** The smallest zoom at which the grid still reaches every edge of the canvas frame. */
+function minZoomToFill() {
+  const viewport = $("#viewport");
+  const { rows, cols } = M.model.config.grid;
+  const width = viewport.clientWidth / (cols * BASE_CELL);
+  const height = (viewport.clientHeight - $("#board").offsetTop) / (rows * BASE_CELL);
+  return Math.max(width, height);
+}
+
+function updateZoomButtons() {
+  const { zoom } = M.model.state;
+  const { max } = M.model.config.zoom;
+  const floor = Math.max(M.model.config.zoom.min, minZoomToFill());
+  $("#zoomIn").disabled = zoom >= max;
+  $("#zoomOut").disabled = zoom <= Math.ceil(floor * 100) / 100;
 }
 
 const zoomBy = (delta) => zoomTo(M.model.state.zoom + delta);
@@ -304,17 +323,57 @@ function wireBoard() {
   board.addEventListener("pointerup", onPointerUp);
   board.addEventListener("pointercancel", onPointerUp);
 
+  // Two-finger swipe on a trackpad (or a mouse wheel) scrolls the canvas: the browser handles that.
+  // A pinch arrives as a wheel event with ctrlKey, so pinching, or Ctrl/Cmd + scroll, zooms instead.
   viewport.addEventListener(
     "wheel",
     (event) => {
-      if (isLanding()) return;
+      if (isLanding() || !(event.ctrlKey || event.metaKey)) return;
       event.preventDefault();
-      // Trackpad pinch arrives as a wheel event with ctrlKey and small deltas
-      const speed = event.ctrlKey ? 0.01 : 0.0015;
+      const speed = event.deltaMode === 1 ? 0.05 : 0.01; // some mice report lines, not pixels
       zoomTo(M.model.state.zoom * Math.exp(-event.deltaY * speed), event.clientX, event.clientY);
     },
     { passive: false },
   );
+
+  // Safari reports a trackpad pinch as gesture events instead
+  let gestureStartZoom = 1;
+  viewport.addEventListener("gesturestart", (event) => {
+    if (isLanding()) return;
+    event.preventDefault();
+    gestureStartZoom = M.model.state.zoom;
+  });
+  viewport.addEventListener("gesturechange", (event) => {
+    if (isLanding()) return;
+    event.preventDefault();
+    zoomTo(gestureStartZoom * event.scale, event.clientX, event.clientY);
+  });
+
+  // Hold Space while the pointer is over the canvas, then drag to move around
+  viewport.addEventListener("pointerenter", () => {
+    ui.overCanvas = true;
+  });
+  viewport.addEventListener("pointerleave", () => {
+    ui.overCanvas = false;
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.code !== "Space" || !ui.overCanvas || isLanding()) return;
+    if (document.querySelector("dialog[open]") || event.target.closest("input, textarea, select")) return;
+    event.preventDefault(); // stops the page from scrolling
+    ui.spaceHeld = true;
+    board.classList.add("is-pan-ready");
+  });
+  document.addEventListener("keyup", (event) => {
+    if (event.code !== "Space") return;
+    ui.spaceHeld = false;
+    board.classList.remove("is-pan-ready");
+  });
+  // Stop the middle mouse button from starting the browser's own auto-scroll
+  board.addEventListener("mousedown", (event) => {
+    if (event.button === 1) event.preventDefault();
+  });
+
+  window.addEventListener("resize", () => zoomTo(M.model.state.zoom));
 
   board.addEventListener("keydown", onBoardKey);
   // Show the square cursor only when the canvas was reached by keyboard
@@ -325,15 +384,36 @@ function wireBoard() {
 }
 
 function onPointerDown(event) {
-  if (isLanding() || event.button > 0) return;
+  const wantsPan = event.button === 1 || (event.button === 0 && ui.spaceHeld);
+  if (isLanding() || (event.button > 0 && !wantsPan)) return;
   V.showCursor(null);
+
+  if (wantsPan) {
+    event.preventDefault();
+    const viewport = $("#viewport");
+    $("#board").setPointerCapture(event.pointerId);
+    $("#board").classList.add("is-panning");
+    ui.drag = {
+      type: "pan",
+      x: event.clientX,
+      y: event.clientY,
+      left: viewport.scrollLeft,
+      top: viewport.scrollTop,
+    };
+    return;
+  }
+
   ui.pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
 
   // Two fingers on a touch screen: pinch to zoom
   if (ui.pointers.size === 2) {
     cancelDrag();
     const [a, b] = [...ui.pointers.values()];
-    ui.pinch = { distance: Math.hypot(a.x - b.x, a.y - b.y), zoom: M.model.state.zoom };
+    ui.pinch = {
+      distance: Math.hypot(a.x - b.x, a.y - b.y),
+      zoom: M.model.state.zoom,
+      mid: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 },
+    };
     return;
   }
 
@@ -420,13 +500,26 @@ function onPointerMove(event) {
   if (ui.pointers.has(event.pointerId)) {
     ui.pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
   }
+  // Two fingers on a touch screen: spread to zoom, slide to move around
   if (ui.pinch && ui.pointers.size === 2) {
     const [a, b] = [...ui.pointers.values()];
     const distance = Math.hypot(a.x - b.x, a.y - b.y);
-    zoomTo(ui.pinch.zoom * (distance / ui.pinch.distance), (a.x + b.x) / 2, (a.y + b.y) / 2);
+    const mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+    zoomTo(ui.pinch.zoom * (distance / ui.pinch.distance), mid.x, mid.y);
+    const viewport = $("#viewport");
+    viewport.scrollLeft -= mid.x - ui.pinch.mid.x;
+    viewport.scrollTop -= mid.y - ui.pinch.mid.y;
+    ui.pinch.mid = mid;
     return;
   }
   if (!ui.drag) return;
+
+  if (ui.drag.type === "pan") {
+    const viewport = $("#viewport");
+    viewport.scrollLeft = ui.drag.left - (event.clientX - ui.drag.x);
+    viewport.scrollTop = ui.drag.top - (event.clientY - ui.drag.y);
+    return;
+  }
   const cell = cellAt(event.clientX, event.clientY);
 
   if (ui.drag.type === "paint") {
@@ -450,7 +543,9 @@ function onPointerUp(event) {
   ui.drag = null;
   if (!drag) return;
 
-  if (drag.type === "paint") {
+  if (drag.type === "pan") {
+    $("#board").classList.remove("is-panning");
+  } else if (drag.type === "paint") {
     M.endStroke();
     renderPlanner();
   } else if (drag.type === "move") {
@@ -543,7 +638,7 @@ function onBoardKey(event) {
     return;
   }
 
-  if (event.key === "Enter" || event.key === " ") {
+  if (event.key === "Enter") {
     event.preventDefault();
     const key = M.toKey(ui.cursor.row, ui.cursor.col);
     if (ui.mode === "plant" && ui.activeCropId) {

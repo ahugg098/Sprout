@@ -23,8 +23,8 @@
   ],
   "startSeason": "Spring 2027",
   "grid": {
-    "rows": 26,
-    "cols": 36
+    "rows": 48,
+    "cols": 60
   },
   "zoom": {
     "min": 0.5,
