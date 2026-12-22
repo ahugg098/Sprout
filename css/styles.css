@@ -1,3 +1,5 @@
+@charset "UTF-8";
+
 /* =========================================================
    Sprout styles
    1. Tokens and base   2. Header   3. Tabs   4. Panels
@@ -1044,7 +1046,7 @@ h1 {
 }
 
 .stepper button.is-done::after {
-  content: " âœ“";
+  content: " \2713"; /* checkmark, written as an escape code so it displays correctly in any encoding */
 }
 
 .stepper button[aria-current="step"] {
