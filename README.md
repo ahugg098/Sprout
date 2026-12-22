@@ -6,16 +6,6 @@ Sprout helps home gardeners plan a season's garden on a grid: build an inventory
 and group them into named beds. It has four tabs: **Garden Plot Plan** (working), and **Harvest Calendar**, **Seed
 Inventory**, and **Gardening Diary** (coming soon).
 
-## Run it
-
-`fetch()` can't read files when `index.html` is opened by double-clicking, so use a local server:
-
-- **VS Code:** right-click `index.html` → **Open with Live Server**
-- **Terminal:** `python3 -m http.server` in this folder, then open http://localhost:8000
-
-No other setup is needed. Everything the app uses is in this folder except the Google Fonts, which fall back to system
-fonts when offline.
-
 ## Folder structure
 
 | Path                   | What it holds                                                                           |
